@@ -14,14 +14,14 @@ export const ScratchBonusModal: React.FC = () => {
   const isDrawingRef = useRef<boolean>(false);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
 
-  // Trigger automatically after 5 seconds on first visit
+  // Trigger automatically after 7 seconds on first visit
   useEffect(() => {
     const hasClaimed = sessionStorage.getItem('incenso_scratch_claimed');
     if (hasClaimed) return;
 
     const timer = setTimeout(() => {
       setIsOpen(true);
-    }, 5000);
+    }, 7000);
 
     return () => clearTimeout(timer);
   }, []);
