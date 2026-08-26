@@ -1,89 +1,130 @@
-import React from 'react';
-import { TopBanner } from './components/TopBanner';
-import { Hero } from './components/Hero';
-import { AudienceCards } from './components/AudienceCards';
-import { SensoryExperience } from './components/SensoryExperience';
-import { WhatYouLearn } from './components/WhatYouLearn';
-import { FormulasShowcase } from './components/FormulasShowcase';
-import { MaterialMockups } from './components/MaterialMockups';
-import { DeliverablesGrid } from './components/DeliverablesGrid';
-import { HobbyFocus } from './components/HobbyFocus';
-import { IncomeOpportunity } from './components/IncomeOpportunity';
-import { BonusSection } from './components/BonusSection';
-import { SocialProof } from './components/SocialProof';
-import { MentorSection } from './components/MentorSection';
-import { PricingTable } from './components/PricingTable';
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState, useEffect } from 'react';
+import { HeaderBanner } from './components/HeaderBanner';
+import { HeroSection } from './components/HeroSection';
+import { IntentionSection } from './components/IntentionSection';
+import { ProblemSection } from './components/ProblemSection';
+import { MethodSection } from './components/MethodSection';
+import { ResultsSection } from './components/ResultsSection';
+import { FormulasSection } from './components/FormulasSection';
+import { LabSheetSection } from './components/LabSheetSection';
+import { ProductionChecklistSection } from './components/ProductionChecklistSection';
+import { BusinessSection } from './components/BusinessSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
+import { AuthorSection } from './components/AuthorSection';
+import { PricingSection } from './components/PricingSection';
 import { GuaranteeSection } from './components/GuaranteeSection';
-import { FaqAccordion } from './components/FaqAccordion';
-import { FinalCta } from './components/FinalCta';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
-import { StickyMobileCta } from './components/StickyMobileCta';
-import { ScratchBonusModal } from './components/ScratchBonusModal';
+import { StickyMobileBar } from './components/StickyMobileBar';
+import { CheckoutModal } from './components/CheckoutModal';
 
 export default function App() {
+  const [selectedPlan, setSelectedPlan] = useState<'essencial' | 'completo'>('completo');
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [showStickyBar, setShowStickyBar] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const heroEl = document.getElementById('hero-section');
+      if (heroEl) {
+        const rect = heroEl.getBoundingClientRect();
+        setShowStickyBar(rect.bottom < 100);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const handleOpenCheckout = (plan: 'essencial' | 'completo' = 'completo') => {
+    const url =
+      plan === 'essencial'
+        ? 'https://pay.cakto.com.br/tcigszt_1046784'
+        : 'https://pay.cakto.com.br/34rnsrh_1046784';
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleScrollToOffer = () => {
+    const offerEl = document.getElementById('oferta-section');
+    if (offerEl) {
+      offerEl.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      handleOpenCheckout('completo');
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-[#F7F3EC] text-[#292722] flex flex-col font-sans">
-      {/* 1. Top Bar */}
-      <TopBanner />
+    <div className="min-h-screen flex flex-col bg-[#FAFCFA] text-[#123824] font-sans selection:bg-[#D4AF37]/30 selection:text-[#0D2E1E]">
+      
+      {/* Top Alert & Guarantee Ribbon */}
+      <HeaderBanner />
 
-      <main className="flex-1">
-        {/* 2. Hero Section */}
-        <Hero />
+      <main className="flex-grow pb-20 md:pb-0">
+        {/* 1. HERO (Cabeçalho de Alto Impacto) */}
+        <HeroSection onCtaClick={handleScrollToOffer} />
 
-        {/* 4. Audience Identification (Você pode começar por qualquer motivo) */}
-        <AudienceCards />
+        {/* 2. INTENÇÃO (Micro-Segmentação Visual - 3 Cards Clicáveis) */}
+        <IntentionSection />
 
-        {/* 5. Sensory Experience */}
-        <SensoryExperience />
+        {/* 3. O PROBLEMA (Quebra de Padrão e Empatia) */}
+        <ProblemSection />
 
-        {/* 6. What You Will Learn (O que você vai aprender) */}
-        <WhatYouLearn />
+        {/* 4. O MÉTODO (4 Passos Visuais) */}
+        <MethodSection />
 
-        {/* 7. +200 Formulas Showcase */}
-        <FormulasShowcase />
+        {/* 5. O RESULTADO (Galeria Visual de Transformação) */}
+        <ResultsSection />
 
-        {/* 8. Material Mockups (Olha o que você recebe) */}
-        <MaterialMockups />
+        {/* 6. +200 FÓRMULAS (Acervo Aromático em Cards Categorizados) */}
+        <FormulasSection />
 
-        {/* 9. Deliverables Grid (8 cards) */}
-        <DeliverablesGrid />
+        {/* 7. LABORATÓRIO (A Ficha de Controle de Ponto) */}
+        <LabSheetSection />
 
-        {/* 10. Hobby Focus (Comece como hobby) */}
-        <HobbyFocus />
+        {/* 8. PRIMEIRA PRODUÇÃO (Checklist Guiado) */}
+        <ProductionChecklistSection />
 
-        {/* 11. Income Opportunity (E se virar renda?) */}
-        <IncomeOpportunity />
+        {/* 9. POSSIBILIDADE DE VENDA (Transição Suave para Negócio) */}
+        <BusinessSection />
 
-        {/* 12. Bonus Section */}
-        <BonusSection />
+        {/* 10. PROVA SOCIAL (3 Depoimentos no Estilo Avaliação/WhatsApp) */}
+        <TestimonialsSection />
 
-        {/* 13. Social Proof */}
-        <SocialProof />
+        {/* 11. QUEM ESTÁ POR TRÁS (Autoridade Rápida) */}
+        <AuthorSection />
 
-        {/* 14. Mentor Section */}
-        <MentorSection />
+        {/* 12. OFERTA DUPLA (Tabela Comparativa / Decoy Pricing) */}
+        <PricingSection onSelectPlan={(plan) => handleOpenCheckout(plan)} />
 
-        {/* 15. Pricing Comparison */}
-        <PricingTable />
-
-        {/* 16. Guarantee Section */}
+        {/* 13. GARANTIA (Risco Zero) */}
         <GuaranteeSection />
 
-        {/* 18. FAQ Accordion */}
-        <FaqAccordion />
-
-        {/* 19. Final CTA */}
-        <FinalCta />
+        {/* 14. FAQ (Perguntas Frequentes Accordion) */}
+        <FaqSection />
       </main>
 
       {/* Footer */}
-      <Footer />
+      <Footer onCtaClick={() => handleOpenCheckout('completo')} />
 
-      {/* 8. Mobile Sticky CTA Bar */}
-      <StickyMobileCta />
+      {/* Mobile-First Sticky Conversion Bar */}
+      <StickyMobileBar
+        visible={showStickyBar}
+        onCtaClick={() => handleOpenCheckout('completo')}
+      />
 
-      {/* 20. Scratchcard Surprise Modal (triggers after 5 seconds) */}
-      <ScratchBonusModal />
+      {/* Interactive Checkout Modal Simulator */}
+      <CheckoutModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        plan={selectedPlan}
+        onSwitchPlan={(plan) => setSelectedPlan(plan)}
+      />
+
     </div>
   );
 }
