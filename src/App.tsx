@@ -1,130 +1,128 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import React, { useState, useEffect } from 'react';
-import { HeaderBanner } from './components/HeaderBanner';
-import { HeroSection } from './components/HeroSection';
-import { IntentionSection } from './components/IntentionSection';
-import { ProblemSection } from './components/ProblemSection';
-import { MethodSection } from './components/MethodSection';
-import { ResultsSection } from './components/ResultsSection';
-import { FormulasSection } from './components/FormulasSection';
-import { LabSheetSection } from './components/LabSheetSection';
-import { ProductionChecklistSection } from './components/ProductionChecklistSection';
-import { BusinessSection } from './components/BusinessSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
+import React, { useState } from 'react';
+import { TopBar } from './components/TopBar';
+import { Hero } from './components/Hero';
+import { Mechanism } from './components/Mechanism';
+import { AudienceTarget } from './components/AudienceTarget';
+import { ThreeSteps } from './components/ThreeSteps';
+import { Testimonials } from './components/Testimonials';
+import { DeliverablesList } from './components/DeliverablesList';
 import { AuthorSection } from './components/AuthorSection';
 import { PricingSection } from './components/PricingSection';
-import { GuaranteeSection } from './components/GuaranteeSection';
+import { DownsellModal } from './components/DownsellModal';
+import { CheckoutModal } from './components/CheckoutModal';
+import { GuidePreviewModal } from './components/GuidePreviewModal';
+import { GuaranteeSupport } from './components/GuaranteeSupport';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
-import { StickyMobileBar } from './components/StickyMobileBar';
-import { CheckoutModal } from './components/CheckoutModal';
+import { PlanType } from './types';
+import { CHECKOUT_URLS } from './data/content';
 
 export default function App() {
-  const [selectedPlan, setSelectedPlan] = useState<'essencial' | 'completo'>('completo');
+  const [isDownsellOpen, setIsDownsellOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
-  const [showStickyBar, setShowStickyBar] = useState(false);
+  const [isGuidePreviewOpen, setIsGuidePreviewOpen] = useState(false);
+  const [selectedPlanForCheckout, setSelectedPlanForCheckout] = useState<{
+    id: PlanType;
+    name: string;
+    price: string;
+    originalPrice?: string;
+    badge?: string;
+  } | null>(null);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const heroEl = document.getElementById('hero-section');
-      if (heroEl) {
-        const rect = heroEl.getBoundingClientRect();
-        setShowStickyBar(rect.bottom < 100);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const handleOpenCheckout = (plan: 'essencial' | 'completo' = 'completo') => {
-    const url =
-      plan === 'essencial'
-        ? 'https://pay.cakto.com.br/tcigszt_1046784'
-        : 'https://pay.cakto.com.br/34rnsrh_1046784';
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-
-  const handleScrollToOffer = () => {
-    const offerEl = document.getElementById('oferta-section');
-    if (offerEl) {
-      offerEl.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      handleOpenCheckout('completo');
+  // Smooth scroll helper to pricing section
+  const scrollToPricing = () => {
+    const pricingEl = document.getElementById('precos');
+    if (pricingEl) {
+      pricingEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
+  // Handlers for pricing choices
+  const handleSelectCompleto = () => {
+    window.open(CHECKOUT_URLS.completo, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleSelectEssencial = () => {
+    // Intercept: trigger downsell modal first
+    setIsDownsellOpen(true);
+  };
+
+  // Handlers for downsell decision
+  const handleAcceptDownsellUpgrade = () => {
+    setIsDownsellOpen(false);
+    window.open(CHECKOUT_URLS.downsell, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleDeclineDownsellUpgrade = () => {
+    setIsDownsellOpen(false);
+    window.open(CHECKOUT_URLS.essencial, '_blank', 'noopener,noreferrer');
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFCFA] text-[#123824] font-sans selection:bg-[#D4AF37]/30 selection:text-[#0D2E1E]">
-      
-      {/* Top Alert & Guarantee Ribbon */}
-      <HeaderBanner />
+    <div className="min-h-screen bg-[#07100B] text-[#EDE7DE] font-sans antialiased flex flex-col">
+      {/* 1. Barra superior */}
+      <TopBar />
 
-      <main className="flex-grow pb-20 md:pb-0">
-        {/* 1. HERO (Cabeçalho de Alto Impacto) */}
-        <HeroSection onCtaClick={handleScrollToOffer} />
-
-        {/* 2. INTENÇÃO (Micro-Segmentação Visual - 3 Cards Clicáveis) */}
-        <IntentionSection />
-
-        {/* 3. O PROBLEMA (Quebra de Padrão e Empatia) */}
-        <ProblemSection />
-
-        {/* 4. O MÉTODO (4 Passos Visuais) */}
-        <MethodSection />
-
-        {/* 5. O RESULTADO (Galeria Visual de Transformação) */}
-        <ResultsSection />
-
-        {/* 6. +200 FÓRMULAS (Acervo Aromático em Cards Categorizados) */}
-        <FormulasSection />
-
-        {/* 7. LABORATÓRIO (A Ficha de Controle de Ponto) */}
-        <LabSheetSection />
-
-        {/* 8. PRIMEIRA PRODUÇÃO (Checklist Guiado) */}
-        <ProductionChecklistSection />
-
-        {/* 9. POSSIBILIDADE DE VENDA (Transição Suave para Negócio) */}
-        <BusinessSection />
-
-        {/* 10. PROVA SOCIAL (3 Depoimentos no Estilo Avaliação/WhatsApp) */}
-        <TestimonialsSection />
-
-        {/* 11. QUEM ESTÁ POR TRÁS (Autoridade Rápida) */}
-        <AuthorSection />
-
-        {/* 12. OFERTA DUPLA (Tabela Comparativa / Decoy Pricing) */}
-        <PricingSection onSelectPlan={(plan) => handleOpenCheckout(plan)} />
-
-        {/* 13. GARANTIA (Risco Zero) */}
-        <GuaranteeSection />
-
-        {/* 14. FAQ (Perguntas Frequentes Accordion) */}
-        <FaqSection />
-      </main>
-
-      {/* Footer */}
-      <Footer onCtaClick={() => handleOpenCheckout('completo')} />
-
-      {/* Mobile-First Sticky Conversion Bar */}
-      <StickyMobileBar
-        visible={showStickyBar}
-        onCtaClick={() => handleOpenCheckout('completo')}
+      {/* 2. Hero */}
+      <Hero
+        onCtaClick={scrollToPricing}
+        onOpenPreview={() => setIsGuidePreviewOpen(true)}
       />
 
-      {/* Interactive Checkout Modal Simulator */}
+      {/* 3. Mecanismo (bloco escuro de destaque) */}
+      <Mechanism />
+
+      {/* 5. Segmentação — "Para quem é este método" */}
+      <AudienceTarget />
+
+      {/* 6. [NOVO] Em 3 passos simples */}
+      <ThreeSteps onCtaClick={scrollToPricing} />
+
+      {/* 7. Depoimentos (Fundo claro intercalado #FAF7F0) */}
+      <Testimonials />
+
+      {/* 8. Lista única do que você recebe */}
+      <DeliverablesList />
+
+      {/* 9. Autora */}
+      <AuthorSection />
+
+      {/* 10. Preço (Dois planos lado a lado) */}
+      <PricingSection
+        onSelectCompleto={handleSelectCompleto}
+        onSelectEssencial={handleSelectEssencial}
+      />
+
+      {/* 12. Garantia + Suporte */}
+      <GuaranteeSupport />
+
+      {/* 13. FAQ (Fundo claro intercalado #FAF7F0) */}
+      <FaqSection />
+
+      {/* 14. Rodapé */}
+      <Footer />
+
+      {/* Pop-up do Livro Interativo: Exemplo do Guia */}
+      <GuidePreviewModal
+        isOpen={isGuidePreviewOpen}
+        onClose={() => setIsGuidePreviewOpen(false)}
+        onUnlockAll={scrollToPricing}
+      />
+
+      {/* 11. [NOVO] Pop-up de Downsell (dispara ao clicar em "Quero o Essencial") */}
+      <DownsellModal
+        isOpen={isDownsellOpen}
+        onClose={() => setIsDownsellOpen(false)}
+        onAcceptUpgrade={handleAcceptDownsellUpgrade}
+        onDeclineUpgrade={handleDeclineDownsellUpgrade}
+      />
+
+      {/* Checkout Modal Interativo para Concluir Inscrição */}
       <CheckoutModal
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
-        plan={selectedPlan}
-        onSwitchPlan={(plan) => setSelectedPlan(plan)}
+        selectedPlan={selectedPlanForCheckout}
       />
-
     </div>
   );
 }

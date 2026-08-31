@@ -1,77 +1,63 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: 'Montserrat', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Poppins', system-ui, -apple-system, sans-serif;
-  --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
-  --font-montserrat: 'Montserrat', system-ui, -apple-system, sans-serif;
-  --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
-  
-  --color-dark-canvas: #FAFCFA;
-  --color-dark-card: #FFFFFF;
-  --color-dark-emerald: #0D2E1E;
-  --color-dark-emerald-light: #16462E;
-  
-  --color-gold-bright: #E5B83B;
-  --color-gold-accent: #C59B27;
-  --color-gold-dark: #9A7B2C;
-  --color-gold-light: #FFF4D0;
-  
-  --color-neon-emerald: #059669;
-  --color-emerald-btn: #0D3E27;
-  --color-emerald-btn-hover: #082819;
-  
-  --color-text-white: #0D2E1E;
-  --color-text-muted: #476B55;
+  --font-sans: 'Poppins', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+  --font-serif: 'Montserrat', sans-serif;
+  --font-display: 'Montserrat', sans-serif;
+  --color-gold-300: #F3DC87;
+  --color-gold-400: #E5B842;
+  --color-gold-500: #D4A62E;
+  --color-gold-600: #B88D22;
+  --color-gold-700: #8C660D;
+  --color-botanical-dark: #07100B;
+  --color-botanical-deep: #0D1F14;
+  --color-botanical-card: rgba(255, 255, 255, 0.05);
+  --color-parchment: #FAF8F3;
+  --color-parchment-subtle: #F3ECE1;
 }
 
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.8; transform: scale(1.04); }
+@layer base {
+  body {
+    background-color: #0D1F14;
+    color: #FAF8F3;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-serif, .font-display, .font-serif-title {
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: -0.01em;
+  }
 }
 
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-6px) rotate(0.5deg); }
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
-}
-
-/* Custom gold text gradient */
-.text-gold-gradient {
-  background: linear-gradient(135deg, #B8860B 0%, #D4AF37 40%, #996515 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.bg-gold-gradient {
-  background: linear-gradient(135deg, #F5CF68 0%, #D4AF37 50%, #B88E28 100%);
-}
-
-.gold-border-glow {
-  border-color: rgba(212, 175, 55, 0.35);
-  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.12);
-}
-
-/* Custom scroll styling */
+/* Custom scrollbar for luxury feel */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F4F8F5;
+  background: #08120C;
 }
 ::-webkit-scrollbar-thumb {
-  background: #A3C4B2;
+  background: #1C3825;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C59B27;
+  background: #D4A62E;
 }
 
+/* Gold typography and container accents */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF6D8 0%, #D4A62E 60%, #AA7F15 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-glow {
+  box-shadow: 0 0 40px -5px rgba(212, 166, 46, 0.28);
+}
+
+.gold-glow-lg {
+  box-shadow: 0 0 60px -8px rgba(212, 166, 46, 0.38);
+}
 

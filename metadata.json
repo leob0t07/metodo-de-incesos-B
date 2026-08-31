@@ -1,6 +1,6 @@
 {
   "name": "Método Incensos Milenares",
-  "description": "Landing Page de Vendas de Alta Conversão para o Método Incensos Milenares - Alquimia Botânica e Aromas 100% Naturais",
+  "description": "Transforme ervas e aromas em incensos puros e artesanais sem carvão, sem química e sem apagar no meio. Alquimia botânica 100% pura.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
